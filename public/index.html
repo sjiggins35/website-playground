@@ -17,6 +17,7 @@
       --gold: #b69a65;
       --charcoal: #292d2a;
       --muted: #59645d;
+      --forest-border-opacity: 0.15;
     }
 
     * {
@@ -76,6 +77,29 @@
       max-width: 1060px;
       margin: auto;
       padding: 22px 22px 32px;
+      background-color: var(--ivory);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .container::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        url("/assets/forest-boarder-top.png"),
+        url("/assets/forest-boarder-bottom.png"),
+        url("/assets/forest-boarder-middle.png");
+      background-position: right top, right bottom, right top;
+      background-repeat: no-repeat, no-repeat, repeat-y;
+      background-size:
+        min(100%, 560px) auto,
+        min(100%, 560px) auto,
+        min(100%, 560px) auto;
+      content: "";
+      mix-blend-mode: multiply;
+      opacity: var(--forest-border-opacity);
+      pointer-events: none;
     }
 
     .eyebrow {
