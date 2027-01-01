@@ -6,113 +6,223 @@
   <title>ScottieJ's Waypoint</title>
 
   <style>
+    :root {
+      color-scheme: light;
+      --ivory: #f3efe4;
+      --forest: #304d43;
+      --sage: #a1ad98;
+      --gold: #b69a65;
+      --charcoal: #292d2a;
+      --muted: #59645d;
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      background: #f3efe4;
-      color: #292d2a;
+      background: var(--ivory);
+      color: var(--charcoal);
       font-family: -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
       line-height: 1.6;
     }
 
     .container {
-      max-width: 900px;
+      max-width: 1060px;
       margin: auto;
-      padding: 65px 24px;
+      padding: 44px 22px 32px;
     }
 
     .eyebrow {
-      color: #b69a65;
-      font-size: 13px;
+      color: var(--forest);
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
     }
 
     h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(40px, 8vw, 72px);
-      letter-spacing: -2px;
-      line-height: 1.1;
-      margin: 15px 0;
+      font-size: clamp(42px, 8vw, 68px);
+      letter-spacing: -1.8px;
+      line-height: 1.04;
+      margin: 12px 0 16px;
+      animation: arrive 700ms ease-out both;
     }
 
     .intro {
-      max-width: 570px;
-      font-size: 19px;
-      color: #626a73;
-      margin-bottom: 65px;
+      max-width: 590px;
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 34px;
     }
 
     h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 24px;
-      margin-bottom: 25px;
+      font-size: 23px;
+      margin: 0 0 15px;
     }
 
     .projects {
       display: grid;
-      grid-template-columns: repeat(
-        auto-fit, minmax(min(100%, 280px), 1fr)
-      );
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .card {
-      background: white;
-      border: 1px solid #a1ad98;
-      border-radius: 16px;
-      padding: 30px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      min-width: 0;
+      overflow: hidden;
+      background: #fbf9f3;
+      border: 1px solid #d5d8ce;
+      border-radius: 12px;
+      transition: transform 180ms ease, box-shadow 180ms ease,
+        border-color 180ms ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px #00000012;
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-3px);
+      border-color: var(--sage);
+      box-shadow: 0 10px 24px #292d2a12;
     }
 
-    .icon {
-      font-size: 35px;
-      margin-bottom: 15px;
+    .card-art {
+      display: grid;
+      min-height: 88px;
+      place-items: center;
+      overflow: hidden;
+      background-color: var(--sage);
+      color: var(--forest);
+      font-size: 34px;
+    }
+
+    .garage .card-art {
+      background: linear-gradient(145deg, #d6d3bf, #a1ad98 58%, #738c7c);
+    }
+
+    .thinking .card-art {
+      background: linear-gradient(145deg, #e6d9bb, #c3ae80 58%, #a28c62);
+    }
+
+    .outdoors .card-art {
+      background: linear-gradient(145deg, #d9e0d2, #a1ad98 55%, #718b79);
+    }
+
+    .workshop .card-art {
+      background: linear-gradient(145deg, #d9ddd3, #aab8a7 55%, #789081);
+    }
+
+    .card-content {
+      padding: 14px 16px 16px;
     }
 
     h3 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 22px;
-      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 0 0 6px;
     }
 
     .card p {
-      color: #68717b;
-      font-size: 15px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
     }
 
     a {
-      color: #304d43;
+      color: var(--forest);
       font-weight: 700;
       text-decoration: none;
     }
 
-    a:hover {
+    a:hover,
+    a:focus-visible {
       text-decoration: underline;
     }
 
-    .coming {
-      color: #999;
-      font-size: 14px;
-      font-weight: 600;
+    a:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 12px;
+      font-size: 13px;
     }
 
     footer {
-      margin-top: 85px;
-      padding-top: 25px;
-      border-top: 1px solid #ddd;
-      color: #888;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid #d5d8ce;
+      color: var(--muted);
       font-size: 13px;
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 32px 18px 24px;
+      }
+
+      .intro {
+        font-size: 16px;
+        margin-bottom: 28px;
+      }
+
+      .projects {
+        gap: 12px;
+      }
+
+      .card-art {
+        min-height: 72px;
+      }
+
+      .card-content {
+        padding: 12px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .card-art {
+        min-height: 82px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -122,7 +232,7 @@
 
     <p class="eyebrow">Welcome to my little corner</p>
 
-    <h1>ScottieJ's<br>Waypoint.</h1>
+    <h1>ScottieJ's Waypoint.</h1>
 
     <p class="intro">
       A place for curiosity, creativity, experiments,
@@ -135,35 +245,40 @@
       <h2>Things to Explore</h2>
 
       <div class="projects">
-
-        <article class="card">
-          <div class="icon">🎮</div>
-
-          <h3>Rufus's Retro Arcade</h3>
-
-          <p>
-            A little 1980s nostalgia and an
-            unnecessarily elaborate way to
-            waste twenty seconds.
-          </p>
-
-          <a href="/arcade/">
-            Enter the Arcade →
-          </a>
+        <article class="card garage">
+          <div class="card-art" aria-hidden="true">🚙</div>
+          <div class="card-content">
+            <h3>The Garage</h3>
+            <p>Suzuki V-Strom 800DE, Mazda Miata, motoring and the good roads in between.</p>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="icon">🧙‍♂️</div>
+        <article class="card thinking">
+          <div class="card-art" aria-hidden="true">✦</div>
+          <div class="card-content">
+            <h3>The Thinking Room</h3>
+            <p>Podcasts, technology, interesting organizations, ideas and perspectives worth exploring.</p>
+          </div>
+        </article>
 
-          <h3>Middle-earth Explorer</h3>
+        <article class="card outdoors">
+          <div class="card-art" aria-hidden="true">⛰</div>
+          <div class="card-content">
+            <h3>The Great Outdoors</h3>
+            <p>Cabins, wilderness retreats, hiking trails and places that make you want to wander.</p>
+          </div>
+        </article>
 
-          <p>
-            An adventure is coming.
-            Bring your walking stick.
-          </p>
-          <a href="/middle-earth/">
-            Explore Middle-earth →
-          </a>
+        <article class="card workshop">
+          <div class="card-art" aria-hidden="true">⚒</div>
+          <div class="card-content">
+            <h3>The Workshop</h3>
+            <p>Interactive experiences, creative experiments and development projects.</p>
+            <nav class="project-links" aria-label="Workshop projects">
+              <a href="/arcade/">Rufus's Retro Arcade <span aria-hidden="true">→</span></a>
+              <a href="/middle-earth/">Middle-earth Explorer <span aria-hidden="true">→</span></a>
+            </nav>
+          </div>
         </article>
 
       </div>
