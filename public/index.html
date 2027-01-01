@@ -26,20 +26,56 @@
     body {
       margin: 0;
       background: var(--ivory);
-      background-image: url("/assets/waypoint-woodland-background.png");
-      background-position: center top;
-      background-repeat: no-repeat;
-      background-size: 100% auto;
       color: var(--charcoal);
       font-family: "Inter", -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
       line-height: 1.6;
     }
 
+    .welcome {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+
+    .welcome::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-color: var(--ivory);
+      background-image:
+        linear-gradient(
+          90deg,
+          rgb(243 239 228 / 96%) 0%,
+          rgb(243 239 228 / 86%) 34%,
+          rgb(243 239 228 / 48%) 68%,
+          rgb(243 239 228 / 4%) 100%
+        ),
+        linear-gradient(
+          180deg,
+          transparent 52%,
+          rgb(243 239 228 / 35%) 76%,
+          var(--ivory) 100%
+        ),
+        url("/assets/waypoint-woodland-background.png");
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-size: 100% 100%, 100% 100%, 100% auto;
+      content: "";
+      pointer-events: none;
+    }
+
+    .welcome-content {
+      max-width: 1104px;
+      margin: 0 auto;
+      padding: 58px 32px 30px;
+    }
+
     .container {
       max-width: 1060px;
       margin: auto;
-      padding: 44px 22px 32px;
+      padding: 22px 22px 32px;
     }
 
     .eyebrow {
@@ -47,24 +83,25 @@
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 2.5px;
+      margin: 0;
       text-transform: uppercase;
     }
 
     h1 {
       font-family: "Manrope", -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
-      font-size: clamp(40px, 7vw, 64px);
+      font-size: clamp(34px, 5vw, 64px);
       letter-spacing: -0.045em;
       line-height: 1.04;
-      margin: 12px 0 16px;
+      margin: 12px 0 26px;
       animation: arrive 650ms ease-out both;
     }
 
     .intro {
-      max-width: 590px;
-      font-size: 17px;
+      max-width: 560px;
+      font-size: clamp(16px, 1.4vw, 18px);
       color: var(--muted);
-      margin: 0 0 34px;
+      margin: 0;
     }
 
     h2 {
@@ -198,13 +235,40 @@
     }
 
     @media (max-width: 560px) {
+      .welcome::before {
+        background-image:
+          linear-gradient(
+            90deg,
+            rgb(243 239 228 / 97%) 0%,
+            rgb(243 239 228 / 91%) 48%,
+            rgb(243 239 228 / 56%) 76%,
+            rgb(243 239 228 / 8%) 100%
+          ),
+          linear-gradient(
+            180deg,
+            transparent 50%,
+            rgb(243 239 228 / 40%) 76%,
+            var(--ivory) 100%
+          ),
+          url("/assets/waypoint-woodland-background.png");
+      }
+
+      .welcome-content {
+        padding: 38px 24px 26px;
+      }
+
       .container {
-        padding: 32px 18px 24px;
+        padding: 20px 18px 24px;
+      }
+
+      h1 {
+        max-width: 12ch;
+        font-size: clamp(34px, 8vw, 36px);
       }
 
       .intro {
+        max-width: 34ch;
         font-size: 16px;
-        margin-bottom: 28px;
       }
 
       .projects {
@@ -228,6 +292,40 @@
       }
     }
 
+    @media (orientation: landscape) and (max-height: 600px) {
+      .welcome::before {
+        background-image:
+          linear-gradient(
+            90deg,
+            rgb(243 239 228 / 96%) 0%,
+            rgb(243 239 228 / 84%) 40%,
+            rgb(243 239 228 / 42%) 68%,
+            rgb(243 239 228 / 4%) 100%
+          ),
+          linear-gradient(
+            180deg,
+            transparent 46%,
+            rgb(243 239 228 / 38%) 76%,
+            var(--ivory) 100%
+          ),
+          url("/assets/waypoint-woodland-background.png");
+      }
+
+      .welcome-content {
+        padding: clamp(18px, 5vh, 34px) 4vw 24px;
+      }
+
+      h1 {
+        max-width: none;
+        font-size: clamp(32px, 4.6vw, 48px);
+        margin-bottom: 18px;
+      }
+
+      .intro {
+        max-width: min(52vw, 520px);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -242,19 +340,20 @@
 </head>
 
 <body>
+  <header class="welcome">
+    <div class="welcome-content">
+      <p class="eyebrow">Welcome to my little corner</p>
+      <h1>ScottieJ's Waypoint</h1>
+      <p class="intro">
+        A place for curiosity, creativity, experiments,
+        and the occasional questionable decision.
+        No particular destination. Just seeing
+        where the journey takes us.
+      </p>
+    </div>
+  </header>
+
   <main class="container">
-
-    <p class="eyebrow">Welcome to my little corner</p>
-
-    <h1>ScottieJ's Waypoint.</h1>
-
-    <p class="intro">
-      A place for curiosity, creativity, experiments,
-      and the occasional questionable decision.
-      No particular destination. Just seeing
-      where the journey takes us.
-    </p>
-
     <section>
       <h2>Things to Explore</h2>
 
