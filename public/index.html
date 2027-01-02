@@ -4,166 +4,450 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ScottieJ's Waypoint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      color-scheme: light;
+      --ivory: #f3efe4;
+      --forest: #304d43;
+      --sage: #a1ad98;
+      --gold: #b69a65;
+      --charcoal: #292d2a;
+      --muted: #59645d;
+      --forest-border-opacity: 0.15;
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      background: #f3efe4;
-      color: #292d2a;
-      font-family: -apple-system, BlinkMacSystemFont,
+      background: var(--ivory);
+      color: var(--charcoal);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
       line-height: 1.6;
     }
 
+    .welcome {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+
+    .welcome::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-color: var(--ivory);
+      background-image:
+        linear-gradient(
+          90deg,
+          rgb(243 239 228 / 96%) 0%,
+          rgb(243 239 228 / 86%) 34%,
+          rgb(243 239 228 / 48%) 68%,
+          rgb(243 239 228 / 4%) 100%
+        ),
+        linear-gradient(
+          180deg,
+          transparent 52%,
+          rgb(243 239 228 / 35%) 76%,
+          var(--ivory) 100%
+        ),
+        url("/assets/waypoint-woodland-background.png");
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-size: 100% 100%, 100% 100%, 100% auto;
+      content: "";
+      pointer-events: none;
+    }
+
+    .welcome-content {
+      max-width: 1104px;
+      margin: 0 auto;
+      padding: 58px 32px 30px;
+    }
+
     .container {
-      max-width: 900px;
+      max-width: 1060px;
       margin: auto;
-      padding: 65px 24px;
+      padding: 22px 22px 32px;
+      background-color: var(--ivory);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .container::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        url("/assets/forest-boarder-top.png"),
+        url("/assets/forest-boarder-bottom.png"),
+        url("/assets/forest-boarder-middle.png");
+      background-position: right top, right bottom, right top;
+      background-repeat: no-repeat, no-repeat, repeat-y;
+      background-size:
+        min(100%, 560px) auto,
+        min(100%, 560px) auto,
+        min(100%, 560px) auto;
+      content: "";
+      mix-blend-mode: multiply;
+      opacity: var(--forest-border-opacity);
+      pointer-events: none;
     }
 
     .eyebrow {
-      color: #b69a65;
-      font-size: 13px;
+      color: var(--forest);
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
+      margin: 0;
       text-transform: uppercase;
     }
 
     h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(40px, 8vw, 72px);
-      letter-spacing: -2px;
-      line-height: 1.1;
-      margin: 15px 0;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      font-size: clamp(34px, 5vw, 64px);
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+      margin: 12px 0 26px;
+      animation: arrive 650ms ease-out both;
     }
 
     .intro {
-      max-width: 570px;
-      font-size: 19px;
-      color: #626a73;
-      margin-bottom: 65px;
+      max-width: 560px;
+      font-size: clamp(16px, 1.4vw, 18px);
+      color: var(--muted);
+      margin: 0;
     }
 
     h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 24px;
-      margin-bottom: 25px;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      font-size: 23px;
+      margin: 0 0 15px;
     }
 
     .projects {
       display: grid;
-      grid-template-columns: repeat(
-        auto-fit, minmax(min(100%, 280px), 1fr)
-      );
-      gap: 20px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
     }
 
     .card {
-      background: white;
-      border: 1px solid #a1ad98;
-      border-radius: 16px;
-      padding: 30px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      align-items: stretch;
+      min-width: 0;
+      overflow: hidden;
+      background: #fbf9f3;
+      border: 1px solid #d5d8ce;
+      border-radius: 12px;
+      transition: transform 180ms ease, box-shadow 180ms ease,
+        border-color 180ms ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px #00000012;
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-3px);
+      border-color: var(--sage);
+      box-shadow: 0 10px 24px #292d2a12;
     }
 
-    .icon {
-      font-size: 35px;
-      margin-bottom: 15px;
+    .card-art {
+      display: grid;
+      min-height: 112px;
+      place-items: center;
+      overflow: hidden;
+      background-color: var(--sage);
+      color: var(--forest);
+      font-size: 34px;
+    }
+
+    .card-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      object-fit: contain;
+    }
+
+    .garage .card-art {
+      background: linear-gradient(145deg, #d6d3bf, #a1ad98 58%, #738c7c);
+    }
+
+    .thinking .card-art {
+      background: linear-gradient(145deg, #d9ddd3, #a1ad98 55%, #788f7f);
+    }
+
+    .outdoors .card-art {
+      background: linear-gradient(145deg, #d9e0d2, #a1ad98 55%, #718b79);
+    }
+
+    .workshop .card-art {
+      background: linear-gradient(145deg, #d9ddd3, #aab8a7 55%, #789081);
+    }
+
+    .card-content {
+      align-self: center;
+      padding: 18px 22px;
     }
 
     h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 22px;
-      margin: 0 0 10px;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 0 0 6px;
     }
 
     .card p {
-      color: #68717b;
-      font-size: 15px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
     }
 
     a {
-      color: #304d43;
+      color: var(--forest);
       font-weight: 700;
       text-decoration: none;
     }
 
-    a:hover {
+    a:hover,
+    a:focus-visible {
       text-decoration: underline;
     }
 
-    .coming {
-      color: #999;
-      font-size: 14px;
-      font-weight: 600;
+    a:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 3px;
+      border-radius: 2px;
     }
 
     footer {
-      margin-top: 85px;
-      padding-top: 25px;
-      border-top: 1px solid #ddd;
-      color: #888;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid #d5d8ce;
+      color: var(--muted);
       font-size: 13px;
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .welcome::before {
+        background-image:
+          linear-gradient(
+            90deg,
+            rgb(243 239 228 / 86%) 0%,
+            rgb(243 239 228 / 91%) 48%,
+            rgb(243 239 228 / 56%) 76%,
+            rgb(243 239 228 / 8%) 100%
+          ),
+          linear-gradient(
+            180deg,
+            transparent 50%,
+            rgb(243 239 228 / 40%) 76%,
+            var(--ivory) 100%
+          ),
+          url("/assets/waypoint-woodland-background.png");
+      }
+
+      .welcome-content {
+        padding: 38px 24px 26px;
+        padding-left: clamp(44px, calc(24px + 5.6vw), 48px);
+      }
+
+      .container {
+        padding: 20px 18px 24px;
+      }
+
+      h1 {
+        max-width: 12ch;
+        font-size: clamp(34px, 8vw, 36px);
+      }
+
+      .intro {
+        max-width: 34ch;
+        font-size: 16px;
+      }
+
+      .projects {
+        gap: 12px;
+      }
+
+      .card {
+        grid-template-columns: 84px minmax(0, 1fr);
+      }
+
+      .card-art {
+        min-height: 96px;
+      }
+
+      .card-art img {
+        padding: 6px;
+      }
+
+      .card-content {
+        padding: 14px 16px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+    }
+
+    @media (min-width: 561px) {
+      .container::before {
+        clip-path: inset(0 0 0 50%);
+      }
+
+      .container::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0 auto 0 50%;
+        width: 100vw;
+        transform: translateX(-50%);
+        background-image:
+          url("/assets/forest-boarder-top.png"),
+          url("/assets/forest-boarder-bottom.png"),
+          url("/assets/forest-boarder-middle.png");
+        background-position: left top, left bottom, left top;
+        background-repeat: no-repeat, no-repeat, repeat-y;
+        background-size:
+          min(100%, 560px) auto,
+          min(100%, 560px) auto,
+          min(100%, 560px) auto;
+        content: "";
+        mix-blend-mode: multiply;
+        opacity: var(--forest-border-opacity);
+        pointer-events: none;
+        clip-path: inset(0 80% 0 0);
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 600px) {
+      .welcome::before {
+        background-image:
+          linear-gradient(
+            90deg,
+            rgb(243 239 228 / 96%) 0%,
+            rgb(243 239 228 / 84%) 40%,
+            rgb(243 239 228 / 42%) 68%,
+            rgb(243 239 228 / 4%) 100%
+          ),
+          linear-gradient(
+            180deg,
+            transparent 46%,
+            rgb(243 239 228 / 38%) 76%,
+            var(--ivory) 100%
+          ),
+          url("/assets/waypoint-woodland-background.png");
+      }
+
+      .welcome-content {
+        padding: clamp(18px, 5vh, 34px) clamp(44px, 4vw, 64px) 24px;
+      }
+
+      h1 {
+        max-width: none;
+        font-size: clamp(32px, 4.6vw, 48px);
+        margin-bottom: 18px;
+      }
+
+      .intro {
+        max-width: min(52vw, 520px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
+  <header class="welcome">
+    <div class="welcome-content">
+      <p class="eyebrow">Welcome to my little corner</p>
+      <h1>ScottieJ's Waypoint</h1>
+      <p class="intro">
+        A place for curiosity, creativity, experiments,
+        and the occasional questionable decision.
+        No particular destination. Just seeing
+        where the journey takes us.
+      </p>
+    </div>
+  </header>
+
   <main class="container">
-
-    <p class="eyebrow">Welcome to my little corner</p>
-
-    <h1>ScottieJ's<br>Waypoint.</h1>
-
-    <p class="intro">
-      A place for curiosity, creativity, experiments,
-      and the occasional questionable decision.
-      No particular destination. Just seeing
-      where the journey takes us.
-    </p>
-
     <section>
       <h2>Things to Explore</h2>
 
       <div class="projects">
-
-        <article class="card">
-          <div class="icon">🎮</div>
-
-          <h3>Rufus's Retro Arcade</h3>
-
-          <p>
-            A little 1980s nostalgia and an
-            unnecessarily elaborate way to
-            waste twenty seconds.
-          </p>
-
-          <a href="/arcade/">
-            Enter the Arcade →
-          </a>
+        <article class="card garage">
+          <div class="card-art">
+            <img src="/assets/icon-vstrom.png" alt="Suzuki V-Strom motorcycle illustration" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
+          <div class="card-content">
+            <h3>The Garage</h3>
+            <p>Suzuki V-Strom 800DE, Mazda Miata, motoring and the good roads in between.</p>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="icon">🧙‍♂️</div>
+        <article class="card thinking">
+          <div class="card-art">
+            <img src="/assets/icon-enneagram.png" alt="Enneagram illustration" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
+          <div class="card-content">
+            <h3>The Thinking Room</h3>
+            <p>Podcasts, technology, interesting organizations, ideas and perspectives worth exploring.</p>
+          </div>
+        </article>
 
-          <h3>Middle-earth Explorer</h3>
+        <article class="card outdoors">
+          <div class="card-art">
+            <img src="/assets/icon-outdoors.png" alt="Great outdoors illustration with mountains" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
+          <div class="card-content">
+            <h3>The Great Outdoors</h3>
+            <p>Cabins, wilderness retreats, hiking trails and places that make you want to wander.</p>
+          </div>
+        </article>
 
-          <p>
-            An adventure is coming.
-            Bring your walking stick.
-          </p>
-          <a href="/middle-earth/">
-            Explore Middle-earth →
-          </a>
+        <article class="card workshop">
+          <div class="card-art">
+            <img src="/assets/icon-workshop.png" alt="Workshop illustration" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
+          <div class="card-content">
+            <h3>The Workshop</h3>
+            <p>Interactive experiences, creative experiments and development projects.</p>
+          </div>
         </article>
 
       </div>
