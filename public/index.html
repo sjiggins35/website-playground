@@ -317,6 +317,35 @@
       }
     }
 
+    @media (min-width: 561px) {
+      .container::before {
+        clip-path: inset(0 0 0 50%);
+      }
+
+      .container::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0 auto 0 50%;
+        width: 100vw;
+        transform: translateX(-50%);
+        background-image:
+          url("/assets/forest-boarder-top.png"),
+          url("/assets/forest-boarder-bottom.png"),
+          url("/assets/forest-boarder-middle.png");
+        background-position: left top, left bottom, left top;
+        background-repeat: no-repeat, no-repeat, repeat-y;
+        background-size:
+          min(100%, 560px) auto,
+          min(100%, 560px) auto,
+          min(100%, 560px) auto;
+        content: "";
+        mix-blend-mode: multiply;
+        opacity: var(--forest-border-opacity);
+        pointer-events: none;
+        clip-path: inset(0 50% 0 0);
+      }
+    }
+
     @media (orientation: landscape) and (max-height: 600px) {
       .welcome::before {
         background-image:
