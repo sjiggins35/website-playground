@@ -171,6 +171,14 @@
       font-size: 34px;
     }
 
+    .card-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      object-fit: contain;
+    }
+
     .garage .card-art {
       background: linear-gradient(145deg, #d6d3bf, #a1ad98 58%, #738c7c);
     }
@@ -308,6 +316,10 @@
         min-height: 96px;
       }
 
+      .card-art img {
+        padding: 6px;
+      }
+
       .card-content {
         padding: 14px 16px;
       }
@@ -413,7 +425,9 @@
 
       <div class="projects">
         <article class="card garage">
-          <div class="card-art" aria-hidden="true">🚙</div>
+          <div class="card-art">
+            <img src="/assets/icon-vstrom.png" alt="Suzuki V-Strom motorcycle illustration" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
           <div class="card-content">
             <h3>The Garage</h3>
             <p>Suzuki V-Strom 800DE, Mazda Miata, motoring and the good roads in between.</p>
@@ -421,7 +435,9 @@
         </article>
 
         <article class="card thinking">
-          <div class="card-art" aria-hidden="true">✦</div>
+          <div class="card-art">
+            <img src="/assets/icon-enneagram.png" alt="Enneagram illustration" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
           <div class="card-content">
             <h3>The Thinking Room</h3>
             <p>Podcasts, technology, interesting organizations, ideas and perspectives worth exploring.</p>
@@ -429,7 +445,9 @@
         </article>
 
         <article class="card outdoors">
-          <div class="card-art" aria-hidden="true">⛰</div>
+          <div class="card-art">
+            <img src="/assets/icon-outdoors.png" alt="Great outdoors illustration with mountains" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
           <div class="card-content">
             <h3>The Great Outdoors</h3>
             <p>Cabins, wilderness retreats, hiking trails and places that make you want to wander.</p>
@@ -437,7 +455,9 @@
         </article>
 
         <article class="card workshop">
-          <div class="card-art" aria-hidden="true">⚒</div>
+          <div class="card-art">
+            <img src="/assets/icon-workshop.png" alt="Workshop illustration" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
           <div class="card-content">
             <h3>The Workshop</h3>
             <p>Interactive experiences, creative experiments and development projects.</p>
