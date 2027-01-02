@@ -17,7 +17,6 @@
       --gold: #b69a65;
       --charcoal: #292d2a;
       --muted: #59645d;
-      --forest-border-opacity: 0.15;
     }
 
     * {
@@ -26,7 +25,18 @@
 
     body {
       margin: 0;
-      background: var(--ivory);
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(
+          ellipse 78% 72% at 100% 46%,
+          rgb(161 173 152 / 14%),
+          transparent 72%
+        ),
+        radial-gradient(
+          ellipse 78% 72% at 0% 46%,
+          rgb(214 193 153 / 13%),
+          transparent 72%
+        );
       color: var(--charcoal);
       font-family: "Inter", -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
@@ -77,29 +87,6 @@
       max-width: 1060px;
       margin: auto;
       padding: 22px 22px 32px;
-      background-color: var(--ivory);
-      position: relative;
-      isolation: isolate;
-    }
-
-    .container::before {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background-image:
-        url("/assets/forest-boarder-top.png"),
-        url("/assets/forest-boarder-bottom.png"),
-        url("/assets/forest-boarder-middle.png");
-      background-position: right top, right bottom, right top;
-      background-repeat: no-repeat, no-repeat, repeat-y;
-      background-size:
-        min(100%, 560px) auto,
-        min(100%, 560px) auto,
-        min(100%, 560px) auto;
-      content: "";
-      mix-blend-mode: multiply;
-      opacity: var(--forest-border-opacity);
-      pointer-events: none;
     }
 
     .eyebrow {
@@ -150,6 +137,7 @@
       background: #fbf9f3;
       border: 1px solid #d5d8ce;
       border-radius: 12px;
+      box-shadow: 0 3px 10px #292d2a0a;
       transition: transform 180ms ease, box-shadow 180ms ease,
         border-color 180ms ease;
     }
@@ -158,7 +146,7 @@
     .card:focus-within {
       transform: translateY(-3px);
       border-color: var(--sage);
-      box-shadow: 0 10px 24px #292d2a12;
+      box-shadow: 0 9px 22px #292d2a14;
     }
 
     .card-art {
@@ -312,35 +300,6 @@
 
       h3 {
         font-size: 18px;
-      }
-    }
-
-    @media (min-width: 561px) {
-      .container::before {
-        clip-path: inset(0 0 0 50%);
-      }
-
-      .container::after {
-        position: absolute;
-        z-index: -1;
-        inset: 0 auto 0 50%;
-        width: 100vw;
-        transform: translateX(-50%);
-        background-image:
-          url("/assets/forest-boarder-top.png"),
-          url("/assets/forest-boarder-bottom.png"),
-          url("/assets/forest-boarder-middle.png");
-        background-position: left top, left bottom, left top;
-        background-repeat: no-repeat, no-repeat, repeat-y;
-        background-size:
-          min(100%, 560px) auto,
-          min(100%, 560px) auto,
-          min(100%, 560px) auto;
-        content: "";
-        mix-blend-mode: multiply;
-        opacity: var(--forest-border-opacity);
-        pointer-events: none;
-        clip-path: inset(0 80% 0 0);
       }
     }
 
